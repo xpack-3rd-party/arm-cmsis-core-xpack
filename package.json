@@ -44,14 +44,17 @@
     "jsonc-parser": "^3.3.1"
   },
   "scripts": {
-    "generate-top-commons": "node node_modules/@xpack/npm-packages-helper/maintenance-scripts/generate-top-commons.mjs --micro-os-plus",
     "npm-install": "npm install",
     "npm-link-helpers": "npm link @xpack/npm-packages-helper",
     "npm-outdated": "npm outdated",
     "npm-ci": "npm ci",
-    "npm-pack": "npm pack",
+    "npm-pack": "npm pack --dry-run",
     "npm-link": "npm link",
     "git-log": "git log --pretty='%cd * %h %s' --date=short",
+    "clang-format": "node scripts/clang-format.mjs",
+    "cmake-format": "node scripts/cmake-format.mjs",
+    "jsonc-format": "node scripts/jsonc-format.mjs",
+    "xcdl-export": "node scripts/xcdl-export.mjs xcdl-package.json*",
     "deep-clean": "del-cli node_modules package-lock.json *.tgz",
     "postversion": "git push origin --all && git push origin --tags"
   },
@@ -61,13 +64,11 @@
       "@xpack-dev-tools/clang": "21.1.8-1.1"
     },
     "actions": {
-      "clang-format": "node scripts/clang-format.mjs",
-      "cmake-format": "node scripts/cmake-format.mjs",
-      "jsonc-format": "node scripts/jsonc-format.mjs",
-      "xcdl-export": "node scripts/xcdl-export.mjs xcdl-package.json*"
+      "xpm-install": "xpm install",
+      "xpm-link": "xpm link"
     }
   },
   "engines": {
-    "node": ">=20.0"
+    "node": ">=22.12"
   }
 }
