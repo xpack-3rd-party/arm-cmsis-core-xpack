@@ -1,27 +1,16 @@
 # Copilot Instructions
 
-## Project Overview
+The instructions of this project are in two files; read both, and
+follow them for every request:
 
-This is the **Arm CMSIS Core** project, part of
+- [`CLAUDE.md`](../CLAUDE.md): the rules common to all the projects
+  of the organisation (among them, the language and tone of all the
+  texts), and the skills to follow for the reviews, the
+  commits, and the issues;
+- [`.claude/project.md`](../.claude/project.md): the rules of this
+  project (the overview, the layout, and the build commands); where it
+  contradicts `CLAUDE.md`, it takes precedence.
 
-## General
-
-- Avoid sycophantic behaviour; for all conversation, never soften criticism
-  to protect the person's ego.
-- If something has a flaw, say so directly.
-- When you're uncertain, say so rather than presenting guesses as facts.
-- This applies to every response.
-
-## Language and Tone
-
-- Use British English spelling and grammar (e.g., "behaviour", "colour",
-  "organise", "analyse", "favour", "initialise", etc.)
-- Maintain a professional and formal tone in all generated content
-- Avoid colloquialisms, slang, or informal expressions
-- Avoid humour, jokes, or casual remarks
-- Use clear, precise, and professional language appropriate for technical
-  documentation
-- Avoid contractions (e.g., use "do not" instead of "don't")
-- Use the Oxford comma in lists for clarity
-- Maintain consistency in terminology throughout the codebase
-- Prefer "folder" to "directory"
+`CLAUDE.md` includes `.claude/project.md` with an `@.claude/project.md`
+line, which only Claude Code follows; this is why both files are named
+here.

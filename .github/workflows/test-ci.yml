@@ -1,8 +1,8 @@
 # -----------------------------------------------------------------------------
 # DO NOT EDIT! Automatically generated from template file:
-# npm-packages-helper/templates/common/.github/workflows/_micro-os-plus/test-ci-liquid.yml
+# npm-packages-helper/templates/common/.github/workflows/_micro-os-plus-iii/test-ci-liquid.yml
 #
-# This file is part of the xPack project (http://xpack.github.io).
+# This file is part of the µOS++ project (http://micro-os-plus.github.io).
 # Copyright (c) 2021-2026 Liviu Ionescu. All rights reserved.
 #
 # Permission to use, copy, modify, and/or distribute this software for any
@@ -13,7 +13,7 @@
 #
 # -----------------------------------------------------------------------------
 
-# https://xpack-3rd-party.github.io/arm-cmsis-core-xpack/
+# https://github.com/xpack-3rd-party/arm-cmsis-core-xpack#readme
 # https://github.com/xpack-3rd-party/arm-cmsis-core-xpack/actions/workflows/test-ci.yml
 
 # Workflow for running some tests on each Push.
@@ -34,50 +34,70 @@ on:
       - '**'
     # ... include everything except ...
     paths-ignore:
-      - '.vscode/**'
-      - 'LICENSE'
-      - '**.md'
-      - '.clang-format'
-      - '.gitignore'
-      - '.npmignore'
+      - '.claude/**'
+      - '.github/skills'
+      - '.github/skills/**'
       - '.github/workflows/publish-github-pages.yml'
       - '.github/workflows/test-all.yml'
+      - '.github/copilot-instructions.md'
+      - '.github/FUNDING.yml'
+      - '.settings/**'
+      - '.vscode/**'
+      - 'maintenance/**'
+      - 'doxygen/**'
       - 'tests/scripts/**'
-      - '**/README**'
       - 'website/**'
+      - 'docs/**'
+      - 'LICENSE*'
+      - '**.md'
+      - '.gitignore'
+      - '.npmignore'
+      - '**/README**'
 
-# Allow one concurrent run.
+# Allow one concurrent run per push; new pushes cancel older runs.
+# https://docs.github.com/en/actions/using-jobs/using-concurrency
 concurrency:
-  group: 'test'
+  group: 'tests-ci-${{ github.ref_name }}'
+  # A new push to the same branch cancels the older run.
   cancel-in-progress: true
 
 jobs:
   ci-test:
-    name: 'Arm CMSIS Core tests'
+    name: 'Arm CMSIS Core CI tests'
 
     runs-on: ${{ matrix.os }}
 
     strategy:
+      # Run all platforms to completion, even if one fails.
+      fail-fast: false
       matrix:
         # https://github.com/actions/runner-images
-        os: [ 'ubuntu-24.04', 'ubuntu-24.04-arm', 'macos-15-intel', 'macos-15', 'windows-2025' ]
+        os:
+          [
+            'ubuntu-24.04',
+            'ubuntu-24.04-arm',
+            'macos-15-intel',
+            'macos-15',
+            'windows-2025'
+          ]
         # https://nodejs.org/en - use LTS
-        node-version: [ 24 ]
+        node-version: ['24']
         # https://www.npmjs.com/package/xpm
-        xpm-version: [ 0.23.2 ]
+        xpm-version: ['0.23.2']
 
     steps:
       - name: Checkout
         # https://github.com/actions/checkout/
-        uses: actions/checkout@v6.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 3
 
       - name: Setup Node.js ${{ matrix.node-version }} on ${{ matrix.os }}
         # https://github.com/actions/setup-node
-        uses: actions/setup-node@v6.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: ${{ matrix.node-version }}
+          cache: 'npm'
 
       - name: Install xpm@${{ matrix.xpm-version }} on ${{ matrix.os }}
         run: npm install -g xpm@${{ matrix.xpm-version }}
@@ -91,12 +111,36 @@ jobs:
           xpm --version
           env | sort
 
+      - name: Clean xPack cache Linux
+        if: runner.os == 'Linux'
+        run: |
+          rm -rf "${HOME}/.cache/xPacks"
+
+      - name: Clean xPack cache macOS
+        if: runner.os == 'macOS'
+        run: |
+          rm -rf "${HOME}/Library/Caches/xPacks"
+
+      - name: Clean xPack cache Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $cachePath = "$env:LOCALAPPDATA\Caches\xPacks"
+          if (Test-Path -LiteralPath $cachePath) {
+            Remove-Item -LiteralPath $cachePath -Force -Recurse -ErrorAction SilentlyContinue
+          }
+
       - name: Satisfy project dependencies on ${{ matrix.os }}
         run: |
           npm ci
+          npm ci
+          xpm install
+
+      - name: Satisfy platforms dependencies on ${{ matrix.os }}
+        run: |
           xpm run install-ci
 
-      - name: Run tests on ${{ matrix.os }}
+      - name: Run platforms tests on ${{ matrix.os }}
         run: xpm run test-ci
         env:
-            CI: true
+          CI: true

@@ -17,7 +17,8 @@
     "*-liquid.*": "liquid",
     "*.liquid": "liquid",
     "*.rb": "ruby",
-    "*.mdx": "mdx"
+    "*.mdx": "mdx",
+    "*.S": "cpp"
   },
   //
   // Language/file type specific settings.
@@ -41,10 +42,6 @@
     "editor.defaultFormatter": null
   },
   //
-  "markdownlint.config": {
-    "MD041": false
-  },
-  //
   "spellright.language": [
     "en_GB"
   ],
@@ -53,14 +50,22 @@
   "cSpell.language": "en-GB",
   "cSpell.ignoreWords": [],
   //
-  "prettier.configPath": "config/.prettierrc.json",
-  "prettier.ignorePath": "config/.prettierignore",
+  "prettier.configPath": "maintenance/config/.prettierrc.json",
+  "prettier.ignorePath": "maintenance/config/.prettierignore",
+  //
+  "git.detectSubmodulesLimit": 64,
+  //
+  "scm.repositories.sortOrder": "path",
+  "scm.defaultViewMode": "tree",
+  "scm.defaultViewSortKey": "path",
+  "scm.repositories.visible": 16,
   //
   "cmake.configureOnEdit": false,
   "cmake.ignoreCMakeListsMissing": true,
   "cmake.configureOnOpen": false,
+  "cmake.autoDetectSourceDirectory": false,
   "cmakeFormat.args": [
-    "--config-file=${workspaceFolder}/config/.cmake-format.py"
+    "--config-file=${workspaceFolder}/maintenance/config/.cmake-format.py"
   ],
   //
   "mesonbuild.configureOnOpen": false,
@@ -69,7 +74,7 @@
   "makefile.configureOnEdit": false,
   "makefile.configureAfterCommand": false,
   //
-  "C_Cpp.clang_format_style": "file:${workspaceFolder}/config/.clang-format",
+  "C_Cpp.clang_format_style": "file:${workspaceFolder}/maintenance/config/.clang-format",
   "C_Cpp.formatting": "clangFormat",
   "C_Cpp.vcpkg.enabled": false,
   "C_Cpp.clang_format_path": "${workspaceFolder}/xpacks/.bin/clang-format",
@@ -82,7 +87,8 @@
   "xpack.exclude": [
     "**/xpacks/**",
     "**/build/**",
-    "**/tests/**",
+    "**/tests/!(sources)",
+    "**/tests/!(sources)/**",
     "**/tmp/**"
   ],
   "files.watcherExclude": {
@@ -101,5 +107,11 @@
     "**/.github": true,
     "**/.idea": true,
     "**/.vscode-test": true
-  }
+  },
+  "cortex-debug.variableUseNaturalFormat": false,
+  "python.analysis.exclude": [
+    "**"
+  ],
+  //
+  "chat.useClaudeMdFile": true
 }

@@ -1,5 +1,11 @@
 {
   "descriptiveName": "Arm CMSIS Core",
+  "permalinkName": "arm-cmsis-core",
+  "preferredName": "Arm CMSIS Core",
+  "cmakeFormatIgnore": [
+    "CMSIS/**"
+  ],
+  "clangFormatPatterns": [],
   "githubActionsNodeVersions": [
     "24"
   ],
@@ -13,5 +19,6 @@
   "githubActionsXpmVersions": [
     "0.23.2"
   ],
-  "useSelfHostedRunners": false
+  "skipCiTests": true,
+  "skipMeson": true
 }
