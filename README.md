@@ -167,7 +167,7 @@ as a dependency with:
 ```cmake
 target_link_libraries(your-target PRIVATE
   ...
-  xpack-3rd-party::arm-cmsis-core
+  xpack-3rd-party::arm-cmsis-core-cortex-m
 )
 ```
 
