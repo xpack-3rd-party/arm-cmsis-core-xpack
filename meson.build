@@ -19,9 +19,8 @@
 #
 # This creates dependencies that can be linked to a target with:
 #
-# `dependencies: [xpack_3rd_party_arm_cmsis_core_cortex_m_dependency],`
-# `dependencies: [xpack_3rd_party_arm_cmsis_core_cortex_a_dependency],`
-# `dependencies: [xpack_3rd_party_arm_cmsis_core_dependency],`
+# `dependencies: [xpack_3rd_party_arm_cmsis_core_cortexm_dependency],`
+# `dependencies: [xpack_3rd_party_arm_cmsis_core_cortexa_dependency],`
 
 # Note: the Meson configuration is provided only as a proof of concept;
 # for production it might need some refinements.
@@ -29,7 +28,7 @@
 # -----------------------------------------------------------------------------
 
 # A source code library with Arm CMSIS Core.
-message('Processing xPack @xpack-3rd-party/arm-cmsis-core...')
+message('Processing xpm package @xpack-3rd-party/arm-cmsis-core...')
 
 # -----------------------------------------------------------------------------
 
@@ -37,6 +36,10 @@ message('Processing xPack @xpack-3rd-party/arm-cmsis-core...')
 # to retrieve their properties after creation. The `_local_*` variables
 # therefore serve a dual purpose: populating the dependency object and
 # iterating over its components for the `message()` calls at the end.
+
+# -----------------------------------------------------------------------------
+
+# Arm CMSIS Core Cortex-M headers.
 
 _local_compile_args = [] # Common C/C++ args.
 _local_compile_c_args = [] # C only args.
@@ -51,14 +54,15 @@ _local_link_with = []
 _local_include_directories += [
   'CMSIS/Core/Include',
 ]
-_local_compile_args += [
-  '-D__PROGRAM_START',
+
+_local_compile_definitions += [
+  '-D__PROGRAM_START=__main',
 ]
 
 # https://mesonbuild.com/Reference-manual_functions.html#declare_dependency
-xpack_3rd_party_arm_cmsis_core_cortex_m_dependency = declare_dependency(
+xpack_3rd_party_arm_cmsis_core_cortexm_dependency = declare_dependency(
   include_directories: include_directories(_local_include_directories),
-  compile_args: _local_compile_args,
+  compile_args: _local_compile_args + _local_compile_definitions,
   sources: files(_local_sources),
   dependencies: _local_dependencies,
   link_args: _local_link_args,
@@ -67,18 +71,23 @@ xpack_3rd_party_arm_cmsis_core_cortex_m_dependency = declare_dependency(
 
 # Meson dependencies cannot differentiate between C and C++ compile args;
 # they are therefore exposed as separate variables alongside the dependency.
-xpack_3rd_party_arm_cmsis_core_cortex_m_dependency_compile_c_args = _local_compile_c_args
-xpack_3rd_party_arm_cmsis_core_cortex_m_dependency_compile_cpp_args = _local_compile_cpp_args
+xpack_3rd_party_arm_cmsis_core_cortexm_dependency_compile_c_args = _local_compile_c_args
+xpack_3rd_party_arm_cmsis_core_cortexm_dependency_compile_cpp_args = _local_compile_cpp_args
 
 foreach name : _local_include_directories
   message('+ -I ' + name)
 endforeach
-foreach name : _local_sources + _local_compile_definitions + _local_compile_args + _local_compile_c_args + _local_compile_cpp_args
+foreach name : _local_sources + _local_compile_definitions + _local_compile_args + _local_compile_c_args + _local_compile_cpp_args + _local_link_args
   message('+ ' + name)
 endforeach
-message('> xpack_3rd_party_arm_cmsis_core_cortex_m_dependency')
+message('> xpack_3rd_party_arm_cmsis_core_cortexm_dependency')
 
 # -----------------------------------------------------------------------------
+
+
+# -----------------------------------------------------------------------------
+
+# Arm CMSIS Core Cortex-A headers.
 
 _local_compile_args = [] # Common C/C++ args.
 _local_compile_c_args = [] # C only args.
@@ -93,14 +102,15 @@ _local_link_with = []
 _local_include_directories += [
   'CMSIS/Core_A/Include',
 ]
-_local_compile_args += [
-  '-D__PROGRAM_START',
+
+_local_compile_definitions += [
+  '-D__PROGRAM_START=__main',
 ]
 
 # https://mesonbuild.com/Reference-manual_functions.html#declare_dependency
-xpack_3rd_party_arm_cmsis_core_cortex_a_dependency = declare_dependency(
+xpack_3rd_party_arm_cmsis_core_cortexa_dependency = declare_dependency(
   include_directories: include_directories(_local_include_directories),
-  compile_args: _local_compile_args,
+  compile_args: _local_compile_args + _local_compile_definitions,
   sources: files(_local_sources),
   dependencies: _local_dependencies,
   link_args: _local_link_args,
@@ -109,55 +119,15 @@ xpack_3rd_party_arm_cmsis_core_cortex_a_dependency = declare_dependency(
 
 # Meson dependencies cannot differentiate between C and C++ compile args;
 # they are therefore exposed as separate variables alongside the dependency.
-xpack_3rd_party_arm_cmsis_core_cortex_a_dependency_compile_c_args = _local_compile_c_args
-xpack_3rd_party_arm_cmsis_core_cortex_a_dependency_compile_cpp_args = _local_compile_cpp_args
+xpack_3rd_party_arm_cmsis_core_cortexa_dependency_compile_c_args = _local_compile_c_args
+xpack_3rd_party_arm_cmsis_core_cortexa_dependency_compile_cpp_args = _local_compile_cpp_args
 
 foreach name : _local_include_directories
   message('+ -I ' + name)
 endforeach
-foreach name : _local_sources + _local_compile_definitions + _local_compile_args + _local_compile_c_args + _local_compile_cpp_args
+foreach name : _local_sources + _local_compile_definitions + _local_compile_args + _local_compile_c_args + _local_compile_cpp_args + _local_link_args
   message('+ ' + name)
 endforeach
-message('> xpack_3rd_party_arm_cmsis_core_cortex_a_dependency')
-
-# -----------------------------------------------------------------------------
-
-_local_compile_args = [] # Common C/C++ args.
-_local_compile_c_args = [] # C only args.
-_local_compile_cpp_args = [] # C++ only args.
-_local_include_directories = []
-_local_sources = []
-_local_compile_definitions = []
-_local_dependencies = []
-_local_link_args = []
-_local_link_with = []
-
-_local_dependencies += [
-  xpack_3rd_party_arm_cmsis_core_cortex_m_dependency,
-  xpack_3rd_party_arm_cmsis_core_cortex_a_dependency,
-]
-
-# https://mesonbuild.com/Reference-manual_functions.html#declare_dependency
-xpack_3rd_party_arm_cmsis_core_dependency = declare_dependency(
-  include_directories: include_directories(_local_include_directories),
-  compile_args: _local_compile_args,
-  sources: files(_local_sources),
-  dependencies: _local_dependencies,
-  link_args: _local_link_args,
-  link_with: _local_link_with,
-)
-
-# Meson dependencies cannot differentiate between C and C++ compile args;
-# they are therefore exposed as separate variables alongside the dependency.
-xpack_3rd_party_arm_cmsis_core_dependency_compile_c_args = _local_compile_c_args
-xpack_3rd_party_arm_cmsis_core_dependency_compile_cpp_args = _local_compile_cpp_args
-
-foreach name : _local_include_directories
-  message('+ -I ' + name)
-endforeach
-foreach name : _local_sources + _local_compile_definitions + _local_compile_args + _local_compile_c_args + _local_compile_cpp_args
-  message('+ ' + name)
-endforeach
-message('> xpack_3rd_party_arm_cmsis_core_dependency')
+message('> xpack_3rd_party_arm_cmsis_core_cortexa_dependency')
 
 # -----------------------------------------------------------------------------

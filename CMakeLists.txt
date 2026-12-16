@@ -20,8 +20,8 @@
 # This creates libraries that can be linked to a target with:
 #
 # ~~~
-# target_link_libraries(your-target PUBLIC xpack-3rd-party::arm-cmsis-core-cortex-m)
-# target_link_libraries(your-target PUBLIC xpack-3rd-party::arm-cmsis-core-cortex-a)
+# target_link_libraries(your-target PUBLIC xpack-3rd-party::arm-cmsis-core-cortexm)
+# target_link_libraries(your-target PUBLIC xpack-3rd-party::arm-cmsis-core-cortexa)
 # ~~~
 
 # -----------------------------------------------------------------------------
@@ -44,7 +44,7 @@ endif ()
 
 if (CMAKE_VERSION VERSION_LESS 3.20)
   message (
-    FATAL_ERROR "xpack-3rd-party-arm-cmsis-core requires CMake 3.20 or later;"
+    FATAL_ERROR "@xpack-3rd-party/arm-cmsis-core requires CMake 3.20 or later;"
                 "found ${CMAKE_VERSION}"
   )
 endif ()
@@ -78,24 +78,24 @@ endif ()
 # The public part: the definitions also needed by the consumers, and the
 # public parts of the dependencies.
 add_library (
-  xpack-3rd-party-arm-cmsis-core-cortex-m-public-interface INTERFACE
+  xpack-3rd-party-arm-cmsis-core-cortexm-public-interface INTERFACE
   EXCLUDE_FROM_ALL
 )
 
 target_include_directories (
-  xpack-3rd-party-arm-cmsis-core-cortex-m-public-interface
+  xpack-3rd-party-arm-cmsis-core-cortexm-public-interface
   INTERFACE "CMSIS/Core/Include"
 )
 
 target_compile_definitions (
-  xpack-3rd-party-arm-cmsis-core-cortex-m-public-interface
+  xpack-3rd-party-arm-cmsis-core-cortexm-public-interface
   INTERFACE "__PROGRAM_START=__main"
 )
 
 # The private part: the sources, and the definitions used only to compile
 # them.
 add_library (
-  xpack-3rd-party-arm-cmsis-core-cortex-m-private-interface INTERFACE
+  xpack-3rd-party-arm-cmsis-core-cortexm-private-interface INTERFACE
   EXCLUDE_FROM_ALL
 )
 
@@ -103,23 +103,23 @@ add_library (
 # interface libraries of the dependencies; the sources are compiled by each
 # consumer.
 add_library (
-  xpack-3rd-party-arm-cmsis-core-cortex-m-interface INTERFACE EXCLUDE_FROM_ALL
+  xpack-3rd-party-arm-cmsis-core-cortexm-interface INTERFACE EXCLUDE_FROM_ALL
 )
 
 target_link_libraries (
-  xpack-3rd-party-arm-cmsis-core-cortex-m-interface
-  INTERFACE xpack-3rd-party-arm-cmsis-core-cortex-m-public-interface
-            xpack-3rd-party-arm-cmsis-core-cortex-m-private-interface
+  xpack-3rd-party-arm-cmsis-core-cortexm-interface
+  INTERFACE xpack-3rd-party-arm-cmsis-core-cortexm-public-interface
+            xpack-3rd-party-arm-cmsis-core-cortexm-private-interface
 )
 
 if (COMMAND xpack_display_target_lists)
   xpack_display_target_lists (
-    xpack-3rd-party-arm-cmsis-core-cortex-m-public-interface
+    xpack-3rd-party-arm-cmsis-core-cortexm-public-interface
   )
   xpack_display_target_lists (
-    xpack-3rd-party-arm-cmsis-core-cortex-m-private-interface
+    xpack-3rd-party-arm-cmsis-core-cortexm-private-interface
   )
-  xpack_display_target_lists (xpack-3rd-party-arm-cmsis-core-cortex-m-interface)
+  xpack_display_target_lists (xpack-3rd-party-arm-cmsis-core-cortexm-interface)
 endif ()
 
 # -----------------------------------------------------------------------------
@@ -135,12 +135,12 @@ endif ()
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
 add_library (
-  xpack-3rd-party::arm-cmsis-core-cortex-m ALIAS
-  xpack-3rd-party-arm-cmsis-core-cortex-m-interface
+  xpack-3rd-party::arm-cmsis-core-cortexm ALIAS
+  xpack-3rd-party-arm-cmsis-core-cortexm-interface
 )
 message (
   VERBOSE
-  "> xpack-3rd-party::arm-cmsis-core-cortex-m -> xpack-3rd-party-arm-cmsis-core-cortex-m-interface"
+  "> xpack-3rd-party::arm-cmsis-core-cortexm -> xpack-3rd-party-arm-cmsis-core-cortexm-interface"
 )
 
 # -----------------------------------------------------------------------------
@@ -152,24 +152,24 @@ message (
 # The public part: the definitions also needed by the consumers, and the
 # public parts of the dependencies.
 add_library (
-  xpack-3rd-party-arm-cmsis-core-cortex-a-public-interface INTERFACE
+  xpack-3rd-party-arm-cmsis-core-cortexa-public-interface INTERFACE
   EXCLUDE_FROM_ALL
 )
 
 target_include_directories (
-  xpack-3rd-party-arm-cmsis-core-cortex-a-public-interface
+  xpack-3rd-party-arm-cmsis-core-cortexa-public-interface
   INTERFACE "CMSIS/Core_A/Include"
 )
 
 target_compile_definitions (
-  xpack-3rd-party-arm-cmsis-core-cortex-a-public-interface
+  xpack-3rd-party-arm-cmsis-core-cortexa-public-interface
   INTERFACE "__PROGRAM_START=__main"
 )
 
 # The private part: the sources, and the definitions used only to compile
 # them.
 add_library (
-  xpack-3rd-party-arm-cmsis-core-cortex-a-private-interface INTERFACE
+  xpack-3rd-party-arm-cmsis-core-cortexa-private-interface INTERFACE
   EXCLUDE_FROM_ALL
 )
 
@@ -177,23 +177,23 @@ add_library (
 # interface libraries of the dependencies; the sources are compiled by each
 # consumer.
 add_library (
-  xpack-3rd-party-arm-cmsis-core-cortex-a-interface INTERFACE EXCLUDE_FROM_ALL
+  xpack-3rd-party-arm-cmsis-core-cortexa-interface INTERFACE EXCLUDE_FROM_ALL
 )
 
 target_link_libraries (
-  xpack-3rd-party-arm-cmsis-core-cortex-a-interface
-  INTERFACE xpack-3rd-party-arm-cmsis-core-cortex-a-public-interface
-            xpack-3rd-party-arm-cmsis-core-cortex-a-private-interface
+  xpack-3rd-party-arm-cmsis-core-cortexa-interface
+  INTERFACE xpack-3rd-party-arm-cmsis-core-cortexa-public-interface
+            xpack-3rd-party-arm-cmsis-core-cortexa-private-interface
 )
 
 if (COMMAND xpack_display_target_lists)
   xpack_display_target_lists (
-    xpack-3rd-party-arm-cmsis-core-cortex-a-public-interface
+    xpack-3rd-party-arm-cmsis-core-cortexa-public-interface
   )
   xpack_display_target_lists (
-    xpack-3rd-party-arm-cmsis-core-cortex-a-private-interface
+    xpack-3rd-party-arm-cmsis-core-cortexa-private-interface
   )
-  xpack_display_target_lists (xpack-3rd-party-arm-cmsis-core-cortex-a-interface)
+  xpack_display_target_lists (xpack-3rd-party-arm-cmsis-core-cortexa-interface)
 endif ()
 
 # -----------------------------------------------------------------------------
@@ -209,12 +209,12 @@ endif ()
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
 add_library (
-  xpack-3rd-party::arm-cmsis-core-cortex-a ALIAS
-  xpack-3rd-party-arm-cmsis-core-cortex-a-interface
+  xpack-3rd-party::arm-cmsis-core-cortexa ALIAS
+  xpack-3rd-party-arm-cmsis-core-cortexa-interface
 )
 message (
   VERBOSE
-  "> xpack-3rd-party::arm-cmsis-core-cortex-a -> xpack-3rd-party-arm-cmsis-core-cortex-a-interface"
+  "> xpack-3rd-party::arm-cmsis-core-cortexa -> xpack-3rd-party-arm-cmsis-core-cortexa-interface"
 )
 
 # -----------------------------------------------------------------------------

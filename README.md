@@ -167,7 +167,7 @@ as a dependency with:
 ```cmake
 target_link_libraries(your-target PRIVATE
   ...
-  xpack-3rd-party::arm-cmsis-core-cortex-m
+  xpack-3rd-party::arm-cmsis-core-cortexm
 )
 ```
 
@@ -188,7 +188,7 @@ exe = executable(
   your-target,
 
   dependencies: [
-    xpack_3rd_party_arm_cmsis_core_dependency,
+    xpack_3rd_party_arm_cmsis_core_cortexm_dependency,
   ],
 )
 ```
