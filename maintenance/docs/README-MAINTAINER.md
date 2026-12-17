@@ -139,17 +139,14 @@ but in the version specific release page.
 
 ### Update versions in `README` files
 
-- update version in `README-MAINTAINER-XPACK.md`
+- update version in `README-MAINTAINER.md`
 - update version in `README.md`
-
-### Update `CHANGELOG.md`
-
-- run `npm run update-changelog`, which adds to `CHANGELOG.md` the
-  commits more recent than the latest one already listed, as
-  `- <hash> <subject>` items, under a `## <date>` heading
 
 ### Update `CHANGELOG-XPACK.md`
 
+- run `npm run update-changelog`, which adds to `CHANGELOG-XPACK.md`
+  the commits more recent than the latest one already listed, as
+  `- <hash> <subject>` items, under a `## <date>` heading
 - open the `CHANGELOG-XPACK.md` file
 - check if all previous fixed issues are in
 - add a new entry like _\* v5.4.0-8_
