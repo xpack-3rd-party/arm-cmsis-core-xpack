@@ -1,6 +1,6 @@
 {
   "descriptiveName": "Arm CMSIS Core",
-  "permalinkName": "arm-cmsis-core",
+  "permalinkName": "arm-cmsis-core-xpack",
   "preferredName": "Arm CMSIS Core",
   "cmakeFormatIgnore": [
     "CMSIS/**"
