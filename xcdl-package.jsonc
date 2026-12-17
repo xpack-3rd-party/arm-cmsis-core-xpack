@@ -5,7 +5,7 @@
   "description": "Top CMSIS components",
   "cdlComponents": [
     {
-      "id": "xpack-3rd-party.arm-cmsis-core-cortexm",
+      "id": "xpack-3rd-party.arm-cmsis-core.cortexm",
       "display": "Cortex-M",
       "description": "Arm CMSIS Core Cortex-M headers",
       "publicIncludeFolders": [
@@ -19,10 +19,10 @@
         "__PROGRAM_START=__main"
       ],
       "dependencies": [],
-      // "customDefine": "XPACK_3RD_PARTY_ARM_CMSIS_CORE_CORTEX_M_ENABLED"
+      // "customDefine": "XPACK_3RD_PARTY_ARM_CMSIS_CORE_CORTEXM_ENABLED"
     },
     {
-      "id": "xpack-3rd-party.arm-cmsis-core-cortexa",
+      "id": "xpack-3rd-party.arm-cmsis-core.cortexa",
       "display": "Cortex-A",
       "description": "Arm CMSIS Core Cortex-A headers",
       "publicIncludeFolders": [
@@ -33,7 +33,7 @@
         "__PROGRAM_START=__main"
       ],
       "dependencies": []
-      // "customDefine": "XPACK_3RD_PARTY_ARM_CMSIS_CORE_CORTEX_A_ENABLED"
+      // "customDefine": "XPACK_3RD_PARTY_ARM_CMSIS_CORE_CORTEXA_ENABLED"
     }
   ]
 }

@@ -4,7 +4,7 @@
 [![license](https://img.shields.io/github/license/xpack-3rd-party/arm-cmsis-core-xpack)](https://github.com/xpack-3rd-party/arm-cmsis-core-xpack/blob/xpack/LICENSE)
 [![CI on Push](https://github.com/xpack-3rd-party/arm-cmsis-core-xpack/actions/workflows/ci.yml/badge.svg)](https://github.com/xpack-3rd-party/arm-cmsis-core-xpack/actions/workflows/ci.yml)
 
-# A source code library with Arm CMSIS Core
+# An xpm/npm package with Arm CMSIS Core
 
 This project provides the **CMSIS Core** headers as an xpm dependency.
 
