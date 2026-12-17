@@ -8,6 +8,7 @@ and close existing issues and pull requests.
 
 ## 2026-12-17
 
+- 3984c2da3 keep the change log in CHANGELOG-XPACK.md
 - bf442b9b3 separate the component variants with a dot
 - 104677d60 top-templates.json: set the permalink name
 - 8a277a5c3 regenerate top commons

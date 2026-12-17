@@ -1,5 +1,5 @@
 [![license](https://img.shields.io/github/license/xpack-3rd-party/arm-cmsis-core-xpack)](https://github.com/xpack-3rd-party/arm-cmsis-core-xpack/blob/xpack/LICENSE)
-[![CI on Push](https://github.com/xpack-3rd-party/arm-cmsis-core-xpack/actions/workflows/ci.yml/badge.svg)](https://github.com/xpack-3rd-party/arm-cmsis-core-xpack/actions/workflows/ci.yml)
+[![CI on Push](https://github.com/xpack-3rd-party/arm-cmsis-core-xpack/actions/workflows/test-ci.yml/badge.svg)](https://github.com/xpack-3rd-party/arm-cmsis-core-xpack/actions/workflows/test-ci.yml)
 [![GitHub issues](https://img.shields.io/github/issues/xpack-3rd-party/arm-cmsis-core-xpack.svg)](https://github.com/xpack-3rd-party/arm-cmsis-core-xpack/issues/)
 [![GitHub pulls](https://img.shields.io/github/issues-pr/xpack-3rd-party/arm-cmsis-core-xpack.svg)](https://github.com/xpack-3rd-party/arm-cmsis-core-xpack/pulls)
 
@@ -77,27 +77,14 @@ With a clean slate, install dependencies:
 
 ```sh
 cd arm-cmsis-core-xpack.git
-xpm install --all-configs
-```
-
-## Run tests
-
-The project includes unit tests.
-
-To perform the tests, run the usual xpm sequence:
-
-```sh
-cd arm-cmsis-core-xpack.git
-xpm run test-all
+xpm install
 ```
 
 ## Continuous Integration
 
-All available tests are also performed on GitHub Actions, as the
-[CI on Push](https://github.com/xpack-3rd-party/arm-cmsis-core-xpack/actions/workflows/ci.yml)
-workflow.
-
-Note: not yet used.
+The package has no tests of its own. The
+[CI on Push](https://github.com/xpack-3rd-party/arm-cmsis-core-xpack/actions/workflows/test-ci.yml)
+workflow runs on each push to GitHub.
 
 ## Code formatting
 
@@ -131,6 +118,13 @@ Check GitHub issues and pull requests:
 
 and fix them; assign them to a milestone (like `5.4.0-8`).
 
+### Regenerate `CMakeLists.txt`
+
+The top `CMakeLists.txt` and `meson.build` are generated from
+`xcdl-package.jsonc`; do not edit them. After changing the sources, the
+include folders, or the definitions, run `xpm run xcdl-export` and
+commit the changes.
+
 ### Check `README.md`
 
 Normally `README.md` should not need changes, but better check.
@@ -147,24 +141,24 @@ but in the version specific release page.
 - run `npm run update-changelog`, which adds to `CHANGELOG-XPACK.md`
   the commits more recent than the latest one already listed, as
   `- <hash> <subject>` items, under a `## <date>` heading
-- open the `CHANGELOG-XPACK.md` file
-- check if all previous fixed issues are in
-- add a new entry like _\* v5.4.0-8_
+- open the `CHANGELOG-XPACK.md` file, and check if all previous fixed
+  issues are in; edit the items if needed
 - commit with a message like _prepare v5.4.0-8_
 
 ### Publish on the npmjs.com server
 
 - select the `xpack-development` branch
 - commit all changes
-- `npm pack` and check the content of the archive, which should list
-  only `package.json`, `README.md`, `LICENSE`, `CHANGELOG-XPACK.md`,
-  the sources and CMake/meson files;
-  possibly adjust `.npmignore`
-- push the `xpack-development` branch to GitHub
+- run `npm run npm-pack` and check the listed content, which should
+  include only `package.json`, `README.md`, `LICENSE.txt`,
+  `LICENSE-XPACK`, `CHANGELOG-XPACK.md`, `CMakeLists.txt`,
+  `meson.build`, `xcdl-package.jsonc`, and the `CMSIS/` folder; if other
+  files are listed, adjust `.npmignore`
 - `npm version 5.4.0-8`
-- the `postversion` npm script should also update tags via `git push origin --tags`
+- the `postversion` npm script should push the branches and the tags
+  to GitHub
 - wait for the CI job to complete
-  (<https://github.com/xpack-3rd-party/arm-cmsis-core-xpack/actions/workflows/ci.yml>)
+  (<https://github.com/xpack-3rd-party/arm-cmsis-core-xpack/actions/workflows/test-ci.yml>)
 
 ### Publish
 
@@ -175,7 +169,7 @@ The version is visible at:
 
 - <https://www.npmjs.com/package/@xpack-3rd-party/arm-cmsis-core?activeTab=versions>
 
-## Update the repo
+### Update the repo
 
 When the package is considered stable:
 
@@ -184,7 +178,7 @@ When the package is considered stable:
 - push to GitHub
 - select `xpack-development`
 
-## Tag the npm package as `latest`
+### Tag the npm package as `latest`
 
 When the release is considered stable, promote it as `latest`:
 
