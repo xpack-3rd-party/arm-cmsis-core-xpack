@@ -106,7 +106,7 @@ formatted with clang-format.
 Check the `CMSIS/Core/Include/cmsis_version.h` for the two version digits;
 the value in `ARM.CMSIS.pdsc` may not be up to date.
 
-The new version will look `5.4.0-8`. The third number is 0, since Arm uses
+The new version will look `5.9.0-1`. The third number is 0, since Arm uses
 only two numbers. The fourth number is the xPack release number
 of this version.
 
@@ -116,7 +116,7 @@ Check GitHub issues and pull requests:
 
 - <https://github.com/xpack-3rd-party/arm-cmsis-core-xpack/issues/>
 
-and fix them; assign them to a milestone (like `5.4.0-8`).
+and fix them; assign them to a milestone (like `5.9.0-1`).
 
 ### Regenerate `CMakeLists.txt`
 
@@ -143,7 +143,7 @@ but in the version specific release page.
   `- <hash> <subject>` items, under a `## <date>` heading
 - open the `CHANGELOG-XPACK.md` file, and check if all previous fixed
   issues are in; edit the items if needed
-- commit with a message like _prepare v5.4.0-8_
+- commit with a message like _prepare v5.9.0-1_
 
 ### Publish on the npmjs.com server
 
@@ -154,7 +154,7 @@ but in the version specific release page.
   `LICENSE-XPACK`, `CHANGELOG-XPACK.md`, `CMakeLists.txt`,
   `meson.build`, `xcdl-package.jsonc`, and the `CMSIS/` folder; if other
   files are listed, adjust `.npmignore`
-- `npm version 5.4.0-8`
+- `npm version 5.9.0-1`
 - the `postversion` npm script should push the branches and the tags
   to GitHub
 - wait for the CI job to complete
@@ -183,5 +183,5 @@ When the package is considered stable:
 When the release is considered stable, promote it as `latest`:
 
 - `npm dist-tag ls @xpack-3rd-party/arm-cmsis-core`
-- `npm dist-tag add @xpack-3rd-party/arm-cmsis-core@5.4.0-8 latest`
+- `npm dist-tag add @xpack-3rd-party/arm-cmsis-core@5.9.0-1 latest`
 - `npm dist-tag ls @xpack-3rd-party/arm-cmsis-core`
