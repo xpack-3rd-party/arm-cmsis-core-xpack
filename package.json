@@ -1,6 +1,6 @@
 {
   "name": "@xpack-3rd-party/arm-cmsis-core",
-  "version": "5.9.0-1.pre",
+  "version": "5.9.0-1",
   "description": "A source code library with Arm CMSIS Core",
   "keywords": [
     "xpack"
